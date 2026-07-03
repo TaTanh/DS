@@ -1,0 +1,1092 @@
+fileFormatVersion: 2
+guid: 29c20b9595863e8499313ccfaa83d4b0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6158092274832893365
+    second: Moon_Tileset_A2_0
+  - first:
+      213: 8596095276632895606
+    second: Moon_Tileset_A2_1
+  - first:
+      213: -3807856298368740456
+    second: Moon_Tileset_A2_2
+  - first:
+      213: -3627436839574723165
+    second: Moon_Tileset_A2_3
+  - first:
+      213: 6845940421788451068
+    second: Moon_Tileset_A2_4
+  - first:
+      213: -4419522324774009488
+    second: Moon_Tileset_A2_5
+  - first:
+      213: -6521799439157620164
+    second: Moon_Tileset_A2_6
+  - first:
+      213: 6907627814076377378
+    second: Moon_Tileset_A2_7
+  - first:
+      213: 1853891616052133723
+    second: Moon_Tileset_A2_8
+  - first:
+      213: 151566775010592589
+    second: Moon_Tileset_A2_9
+  - first:
+      213: 8126300157122630961
+    second: Moon_Tileset_A2_10
+  - first:
+      213: -1909628572964941101
+    second: Moon_Tileset_A2_11
+  - first:
+      213: -4590440747701254697
+    second: Moon_Tileset_A2_12
+  - first:
+      213: 5201188307596235483
+    second: Moon_Tileset_A2_13
+  - first:
+      213: -15216637010012151
+    second: Moon_Tileset_A2_14
+  - first:
+      213: 7851441456778492491
+    second: Moon_Tileset_A2_15
+  - first:
+      213: 3744211356909498688
+    second: Moon_Tileset_A2_16
+  - first:
+      213: 2909340894702602199
+    second: Moon_Tileset_A2_17
+  - first:
+      213: 6047728190502360783
+    second: Moon_Tileset_A2_18
+  - first:
+      213: -4683727451135653649
+    second: Moon_Tileset_A2_19
+  - first:
+      213: -914089914993845434
+    second: Moon_Tileset_A2_20
+  - first:
+      213: 3010308505261466278
+    second: Moon_Tileset_A2_21
+  - first:
+      213: -5477165977448427292
+    second: Moon_Tileset_A2_22
+  - first:
+      213: -342233398176473069
+    second: Moon_Tileset_A2_23
+  - first:
+      213: 2419909561252920046
+    second: Moon_Tileset_A2_24
+  - first:
+      213: -1376832178510779719
+    second: Moon_Tileset_A2_25
+  - first:
+      213: -16440017483807426
+    second: Moon_Tileset_A2_26
+  - first:
+      213: -4136389531238860335
+    second: Moon_Tileset_A2_27
+  - first:
+      213: 4147628793457948928
+    second: Moon_Tileset_A2_28
+  - first:
+      213: -6809222922957769784
+    second: Moon_Tileset_A2_29
+  - first:
+      213: 9079601373598199258
+    second: Moon_Tileset_A2_30
+  - first:
+      213: -2436582710708786836
+    second: Moon_Tileset_A2_31
+  - first:
+      213: -6021657794404886942
+    second: Moon_Tileset_A2_32
+  - first:
+      213: -1477202818348786220
+    second: Moon_Tileset_A2_33
+  - first:
+      213: -6620173553944448048
+    second: Moon_Tileset_A2_34
+  - first:
+      213: -7781956912930044185
+    second: Moon_Tileset_A2_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 385
+        height: 576
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a1288f3bf0a8aa0800000000000000
+      internalID: -6158092274832893365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_1
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 543
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670fd1b2c177b4770800000000000000
+      internalID: 8596095276632895606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_2
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 527
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8935ffb1fd6c72bc0800000000000000
+      internalID: -3807856298368740456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_3
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 543
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a5abf3d961c8adc0800000000000000
+      internalID: -3627436839574723165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_4
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 527
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf04032da8aa10f50800000000000000
+      internalID: 6845940421788451068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_5
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 543
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 075cfea7cd3baa2c0800000000000000
+      internalID: -4419522324774009488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_6
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 431
+        width: 145
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c321bacc6f9ed75a0800000000000000
+      internalID: -6521799439157620164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_7
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 445
+        width: 74
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22961a216e2dcdf50800000000000000
+      internalID: 6907627814076377378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_8
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 445
+        width: 74
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5fbcda3a985ab910800000000000000
+      internalID: 1853891616052133723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_9
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 445
+        width: 74
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d470248cd297a1200800000000000000
+      internalID: 151566775010592589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_10
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 399
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 135de7b10fa66c070800000000000000
+      internalID: 8126300157122630961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_11
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 383
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d21d773ee2af75e0800000000000000
+      internalID: -1909628572964941101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_12
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 399
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d5c9ce067a7b40c0800000000000000
+      internalID: -4590440747701254697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_13
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 383
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd2503c65355e2840800000000000000
+      internalID: 5201188307596235483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_14
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 394
+        width: 31
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908975c9c80f9cff0800000000000000
+      internalID: -15216637010012151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_15
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 383
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4abe0ef76ce5fc60800000000000000
+      internalID: 7851441456778492491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_16
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 393
+        width: 33
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 041f294346c16f330800000000000000
+      internalID: 3744211356909498688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_17
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 383
+        width: 49
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d7044f112e006820800000000000000
+      internalID: 2909340894702602199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_18
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 301
+        width: 74
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6520d3fb8dde350800000000000000
+      internalID: 6047728190502360783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_19
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 301
+        width: 74
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe8405ad2be000fb0800000000000000
+      internalID: -4683727451135653649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_20
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 295
+        width: 88
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b560cb0108053f0800000000000000
+      internalID: -914089914993845434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_21
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 293
+        width: 85
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a26270e2a3c6c920800000000000000
+      internalID: 3010308505261466278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_22
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 255
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e0d45210923df3b0800000000000000
+      internalID: -5477165977448427292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_23
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 239
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 310aa6f9984204bf0800000000000000
+      internalID: -342233398176473069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_24
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 255
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eea3d0bbcee359120800000000000000
+      internalID: 2419909561252920046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_25
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 239
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9baa98cad6284ece0800000000000000
+      internalID: -1376832178510779719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_26
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 157
+        width: 74
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e35c6c524e795cff0800000000000000
+      internalID: -16440017483807426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_27
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 157
+        width: 74
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d9fcd903a79896c0800000000000000
+      internalID: -4136389531238860335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_28
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 111
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0093e3e99665f8930800000000000000
+      internalID: 4147628793457948928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_29
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 95
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c3b7a014d7c081a0800000000000000
+      internalID: -6809222922957769784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_30
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 111
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add287fe759310e70800000000000000
+      internalID: 9079601373598199258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_31
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 95
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6928562fe48f2ed0800000000000000
+      internalID: -2436582710708786836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_32
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 13
+        width: 74
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 266d88dd326ce6ca0800000000000000
+      internalID: -6021657794404886942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_33
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 13
+        width: 74
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dd5d1ffcdbef7be0800000000000000
+      internalID: -1477202818348786220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_34
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 10
+        width: 47
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d3b4b55a3b6024a0800000000000000
+      internalID: -6620173553944448048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon_Tileset_A2_35
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 48
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e6c8631b6fe00490800000000000000
+      internalID: -7781956912930044185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Moon_Tileset_A2_0: -6158092274832893365
+      Moon_Tileset_A2_1: 8596095276632895606
+      Moon_Tileset_A2_10: 8126300157122630961
+      Moon_Tileset_A2_11: -1909628572964941101
+      Moon_Tileset_A2_12: -4590440747701254697
+      Moon_Tileset_A2_13: 5201188307596235483
+      Moon_Tileset_A2_14: -15216637010012151
+      Moon_Tileset_A2_15: 7851441456778492491
+      Moon_Tileset_A2_16: 3744211356909498688
+      Moon_Tileset_A2_17: 2909340894702602199
+      Moon_Tileset_A2_18: 6047728190502360783
+      Moon_Tileset_A2_19: -4683727451135653649
+      Moon_Tileset_A2_2: -3807856298368740456
+      Moon_Tileset_A2_20: -914089914993845434
+      Moon_Tileset_A2_21: 3010308505261466278
+      Moon_Tileset_A2_22: -5477165977448427292
+      Moon_Tileset_A2_23: -342233398176473069
+      Moon_Tileset_A2_24: 2419909561252920046
+      Moon_Tileset_A2_25: -1376832178510779719
+      Moon_Tileset_A2_26: -16440017483807426
+      Moon_Tileset_A2_27: -4136389531238860335
+      Moon_Tileset_A2_28: 4147628793457948928
+      Moon_Tileset_A2_29: -6809222922957769784
+      Moon_Tileset_A2_3: -3627436839574723165
+      Moon_Tileset_A2_30: 9079601373598199258
+      Moon_Tileset_A2_31: -2436582710708786836
+      Moon_Tileset_A2_32: -6021657794404886942
+      Moon_Tileset_A2_33: -1477202818348786220
+      Moon_Tileset_A2_34: -6620173553944448048
+      Moon_Tileset_A2_35: -7781956912930044185
+      Moon_Tileset_A2_4: 6845940421788451068
+      Moon_Tileset_A2_5: -4419522324774009488
+      Moon_Tileset_A2_6: -6521799439157620164
+      Moon_Tileset_A2_7: 6907627814076377378
+      Moon_Tileset_A2_8: 1853891616052133723
+      Moon_Tileset_A2_9: 151566775010592589
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

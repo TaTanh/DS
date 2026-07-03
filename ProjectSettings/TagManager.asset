@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - Ground
+  - Wall
+  - Enemy
+  - Checkpoint
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - Ground
+  - Wall
+  - Background
+  - Player
+  - Enemy
+  - Triggers
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 1238808283
+    locked: 0
+  - name: Stars
+    uniqueID: 3811254157
+    locked: 0
+  - name: Mountains
+    uniqueID: 498774047
+    locked: 0
+  - name: SmallMount
+    uniqueID: 132065479
+    locked: 0
+  - name: Foreground
+    uniqueID: 733468515
+    locked: 0
+  - name: Player
+    uniqueID: 3600904639
+    locked: 0
+  - name: Ground
+    uniqueID: 1942632169
+    locked: 0
+  - name: TopGround
+    uniqueID: 759657901
+    locked: 0
+  m_RenderingLayers:
+  - Default
