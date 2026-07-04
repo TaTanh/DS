@@ -16,6 +16,28 @@ public class PlayerRespawn : MonoBehaviour
 
     private void Start()
     {
+        // Tự động tìm checkpoint đầu tiên làm checkpoint mặc định nếu chưa có
+        if (currentCheckpoint == null)
+        {
+            GameObject[] checkpoints = GameObject.FindGameObjectsWithTag("Checkpoint");
+            if (checkpoints.Length > 0)
+            {
+                Transform closest = checkpoints[0].transform;
+                float minDist = Vector3.Distance(transform.position, closest.position);
+                for (int i = 1; i < checkpoints.Length; i++)
+                {
+                    float dist = Vector3.Distance(transform.position, checkpoints[i].transform.position);
+                    if (dist < minDist)
+                    {
+                        minDist = dist;
+                        closest = checkpoints[i].transform;
+                    }
+                }
+                currentCheckpoint = closest;
+                Debug.Log("[PlayerRespawn] Automatically assigned default checkpoint: " + currentCheckpoint.name);
+            }
+        }
+
         // BUG/FEATURE: Kiểm tra xem có yêu cầu load game từ Save không
         if (PlayerPrefs.GetInt("ShouldLoadSave", 0) == 1)
         {
@@ -48,7 +70,7 @@ public class PlayerRespawn : MonoBehaviour
 
                 // Đồng bộ camera tới phòng chứa checkpoint này
                 var camCtrl = Camera.main.GetComponent<CameraController>();
-                if (camCtrl != null)
+                if (camCtrl != null && closestCheckpoint.parent != null)
                 {
                     camCtrl.MoveToNewRoom(closestCheckpoint.parent);
                     // Dịch chuyển camera tức thời (không slide) khi mới load scene
@@ -76,6 +98,11 @@ public class PlayerRespawn : MonoBehaviour
             // Tiêu thụ flag
             PlayerPrefs.SetInt("ShouldLoadSave", 0);
             PlayerPrefs.Save();
+
+            // Chơi âm thanh respawn nếu có
+            if (respawnSound != null && SoundManager.instance != null)
+                SoundManager.instance.PlaySound(respawnSound);
+
             Debug.Log("[SaveSystem] Loaded checkpoint at position: " + savedPos);
         }
     }
@@ -90,17 +117,20 @@ public class PlayerRespawn : MonoBehaviour
 
         if (currentCheckpoint == null)
         {
-            uiManager.GameOver();
+            // Tải lại Level 1 (start of the game) làm safety fallback
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Level 1");
             return;
         }
 
-        playerHealth.Respawn();
-        transform.position = currentCheckpoint.position;
+        // Lưu thông tin vị trí checkpoint và đặt flag để teleport khi reload scene
+        PlayerPrefs.SetInt("ShouldLoadSave", 1);
+        PlayerPrefs.SetFloat("SavedCheckpointX", currentCheckpoint.position.x);
+        PlayerPrefs.SetFloat("SavedCheckpointY", currentCheckpoint.position.y);
+        PlayerPrefs.SetFloat("SavedCheckpointZ", currentCheckpoint.position.z);
+        PlayerPrefs.Save();
 
-        Camera.main.GetComponent<CameraController>().MoveToNewRoom(currentCheckpoint.parent);
-
-        if (respawnSound != null)
-            SoundManager.instance.PlaySound(respawnSound);
+        // Tải lại scene hiện tại để tự động reset mọi bẫy và quái vật về trạng thái ban đầu
+        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

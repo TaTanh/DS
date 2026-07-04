@@ -74,6 +74,13 @@ public class MeleeEnemy : MonoBehaviour
     }
 #endif
 
+    public float Range => range;
+
+    public bool IsPlayerInSight()
+    {
+        return PlayerInSight();
+    }
+
     private void DamagePlayer()
     {
         if (PlayerInSight())

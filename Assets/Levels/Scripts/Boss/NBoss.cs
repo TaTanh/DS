@@ -79,7 +79,14 @@ if (weaponBoss != null)
     }
 
     // Priority 2: If spell is on cooldown or player is too close, use attack 1.
-    if (distanceToPlayer <= weaponBoss.attackTriggerRange)
+    bool isEnraged = animator.GetBool("enraged");
+    float triggerRange = isEnraged ? weaponBoss.enragedAttackTriggerRange : weaponBoss.attackTriggerRange;
+    Vector3 triggerOffset = isEnraged ? weaponBoss.enragedAttackTriggerOffset : weaponBoss.attackTriggerOffset;
+    Vector3 triggerCenter = transform.position;
+    triggerCenter += transform.right * triggerOffset.x;
+    triggerCenter += transform.up * triggerOffset.y;
+    float triggerDistance = Vector2.Distance(player.position, triggerCenter);
+    if (triggerDistance <= triggerRange)
     {
         animator.SetBool("isWalking", false);
         weaponBoss.TryAttack();

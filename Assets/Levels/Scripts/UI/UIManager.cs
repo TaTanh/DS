@@ -52,8 +52,12 @@ public class UIManager : MonoBehaviour
         // 3. Reset static health state
         Health.ResetSavedHealth();
 
-        // 4. Reload active scene
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        // 4. Stop BGM so it restarts fresh when Level 1 loads
+        if (SoundManager.instance != null)
+            SoundManager.instance.StopMusic();
+
+        // 5. Reload Level 1 (start of the game)
+        SceneManager.LoadScene("Level 1");
     }
 
     //Main Menu

@@ -41,7 +41,7 @@ public class BossSummoner : MonoBehaviour
             if (melee.GetComponent<EnemyDeathTrigger>() == null)
             {
                 var trigger = melee.gameObject.AddComponent<EnemyDeathTrigger>();
-                trigger.Setup(healthCollectiblePrefab, 0.60f);
+                trigger.Setup(healthCollectiblePrefab, 0.45f);
             }
         }
 
@@ -51,7 +51,7 @@ public class BossSummoner : MonoBehaviour
             if (r.GetComponent<EnemyDeathTrigger>() == null)
             {
                 var trigger = r.gameObject.AddComponent<EnemyDeathTrigger>();
-                trigger.Setup(healthCollectiblePrefab, 0.60f);
+                trigger.Setup(healthCollectiblePrefab, 0.45f);
             }
         }
 
@@ -99,7 +99,7 @@ public class BossSummoner : MonoBehaviour
         HashSet<Vector3Int> visited = new HashSet<Vector3Int>();
         BoundsInt bounds = platformTilemap.cellBounds;
 
-        for (int y = -1; y <= 3; y++) // Only target combat platform range
+        for (int y = -1; y <= 9; y++) // Target all platforms in the boss arena
         {
             for (int x = bounds.xMin; x < bounds.xMax; x++)
             {
@@ -238,12 +238,21 @@ public class BossSummoner : MonoBehaviour
         Vector2 worldSize;
         GetColliderWorldParams(prefab, spawnPos, out worldCenter, out worldSize);
 
-        // Physics2D.OverlapBox with 0 degree angle
-        Collider2D overlap = Physics2D.OverlapBox(worldCenter, worldSize, 0f, mask);
+        Collider2D[] overlaps = Physics2D.OverlapBoxAll(worldCenter, worldSize, 0f, mask);
         
-        if (overlap != null)
+        foreach (var col in overlaps)
         {
-            Debug.LogWarning("[BossSummoner] Overlap detected at " + spawnPos + " (collider center: " + worldCenter + ", size: " + worldSize + ") with: " + overlap.name + " on layer: " + LayerMask.LayerToName(overlap.gameObject.layer));
+            // Ignore Player
+            if (col.CompareTag("Player")) continue;
+
+            // Ignore the Boss
+            if (col.gameObject.name == "MoonHerald") continue;
+
+            // Ignore other triggers EXCEPT enemies
+            if (col.isTrigger && !col.CompareTag("Enemy")) continue;
+
+            // If we get here, it's a blocking overlap
+            Debug.LogWarning("[BossSummoner] Overlap detected at " + spawnPos + " with: " + col.name + " on layer: " + LayerMask.LayerToName(col.gameObject.layer));
             return true;
         }
         return false;
@@ -310,42 +319,56 @@ public class BossSummoner : MonoBehaviour
 
         if (requireDifferentPlatforms)
         {
-            foreach (int i in platIndices1)
+            // Stage 0: Try to split left vs right platforms for maximum arena coverage.
+            // Stage 1: Fallback to any different platforms.
+            for (int stage = 0; stage < 2; stage++)
             {
-                PlatformInfo plat1 = platforms[i];
-                if (plat1.width < golemWidth) continue;
-
-                foreach (int j in platIndices2)
+                foreach (int i in platIndices1)
                 {
-                    if (i == j) continue;
-                    PlatformInfo plat2 = platforms[j];
-                    if (plat2.width < rangedWidth) continue;
+                    PlatformInfo plat1 = platforms[i];
+                    if (plat1.width < golemWidth) continue;
 
-                    float minX1 = plat1.leftEdgeX + golemWidth / 2f;
-                    float maxX1 = plat1.rightEdgeX - golemWidth / 2f;
-                    float minX2 = plat2.leftEdgeX + rangedWidth / 2f;
-                    float maxX2 = plat2.rightEdgeX - rangedWidth / 2f;
-
-                    if (minX1 > maxX1 || minX2 > maxX2) continue;
-
-                    for (int attempt = 0; attempt < 15; attempt++)
+                    foreach (int j in platIndices2)
                     {
-                        float x1 = Random.Range(minX1, maxX1);
-                        float x2 = Random.Range(minX2, maxX2);
+                        if (i == j) continue;
+                        PlatformInfo plat2 = platforms[j];
+                        if (plat2.width < rangedWidth) continue;
 
-                        if (Mathf.Abs(x1 - x2) >= targetMinDistanceX)
+                        if (stage == 0)
                         {
-                            Vector3 testPos1 = new Vector3(x1, plat1.y + 2.0f, 0f);
-                            Vector3 testPos2 = new Vector3(x2, plat2.y + 2.0f, 0f);
+                            float center1 = (plat1.leftEdgeX + plat1.rightEdgeX) / 2f;
+                            float center2 = (plat2.leftEdgeX + plat2.rightEdgeX) / 2f;
+                            bool isLeft1 = center1 < 0f;
+                            bool isLeft2 = center2 < 0f;
+                            if (isLeft1 == isLeft2) continue; // Skip if they are on the same side
+                        }
 
-                            if (!CheckOverlapAtPosition(golemPrefab, testPos1, mask) &&
-                                !CheckOverlapAtPosition(rangedPrefab, testPos2, mask))
+                        float minX1 = plat1.leftEdgeX + golemWidth / 2f;
+                        float maxX1 = plat1.rightEdgeX - golemWidth / 2f;
+                        float minX2 = plat2.leftEdgeX + rangedWidth / 2f;
+                        float maxX2 = plat2.rightEdgeX - rangedWidth / 2f;
+
+                        if (minX1 > maxX1 || minX2 > maxX2) continue;
+
+                        for (int attempt = 0; attempt < 15; attempt++)
+                        {
+                            float x1 = Random.Range(minX1, maxX1);
+                            float x2 = Random.Range(minX2, maxX2);
+
+                            if (Mathf.Abs(x1 - x2) >= targetMinDistanceX)
                             {
-                                pos1 = testPos1;
-                                pos2 = testPos2;
-                                cell1 = GetClosestCell(plat1, x1);
-                                cell2 = GetClosestCell(plat2, x2);
-                                return true;
+                                Vector3 testPos1 = new Vector3(x1, plat1.y + 2.0f, 0f);
+                                Vector3 testPos2 = new Vector3(x2, plat2.y + 2.0f, 0f);
+
+                                if (!CheckOverlapAtPosition(golemPrefab, testPos1, mask) &&
+                                    !CheckOverlapAtPosition(rangedPrefab, testPos2, mask))
+                                {
+                                    pos1 = testPos1;
+                                    pos2 = testPos2;
+                                    cell1 = GetClosestCell(plat1, x1);
+                                    cell2 = GetClosestCell(plat2, x2);
+                                    return true;
+                                }
                             }
                         }
                     }
@@ -410,7 +433,26 @@ public class BossSummoner : MonoBehaviour
         }
 
         // Gather platforms
-        List<PlatformInfo> platforms = GetPlatforms();
+        List<PlatformInfo> allPlatforms = GetPlatforms();
+        
+        List<PlatformInfo> monsterPlatforms = new List<PlatformInfo>();
+        List<PlatformInfo> heartPlatforms = new List<PlatformInfo>();
+        
+        foreach (var plat in allPlatforms)
+        {
+            if (plat.y >= 4)
+            {
+                heartPlatforms.Add(plat);
+            }
+            else
+            {
+                monsterPlatforms.Add(plat);
+            }
+        }
+        
+        // Fallbacks in case one of the lists is empty
+        if (monsterPlatforms.Count == 0) monsterPlatforms = allPlatforms;
+        if (heartPlatforms.Count == 0) heartPlatforms = allPlatforms;
         
         Vector3 pos1 = Vector3.zero;
         Vector3 pos2 = Vector3.zero;
@@ -426,26 +468,26 @@ public class BossSummoner : MonoBehaviour
         bool found = false;
         
         // Step 1: Different platforms, full distance
-        found = FindPositions(platforms, golemWidth, rangedWidth, minDistanceX, true, mask, out pos1, out pos2, out cell1, out cell2);
+        found = FindPositions(monsterPlatforms, golemWidth, rangedWidth, minDistanceX, true, mask, out pos1, out pos2, out cell1, out cell2);
         
         // Step 2: Same platform, full distance
         if (!found)
         {
-            found = FindPositions(platforms, golemWidth, rangedWidth, minDistanceX, false, mask, out pos1, out pos2, out cell1, out cell2);
+            found = FindPositions(monsterPlatforms, golemWidth, rangedWidth, minDistanceX, false, mask, out pos1, out pos2, out cell1, out cell2);
         }
         
         // Step 3: Different platforms, relaxed distance
         if (!found)
         {
             float relaxedMinDist = (golemWidth + rangedWidth) * 0.5f + 0.2f;
-            found = FindPositions(platforms, golemWidth, rangedWidth, relaxedMinDist, true, mask, out pos1, out pos2, out cell1, out cell2);
+            found = FindPositions(monsterPlatforms, golemWidth, rangedWidth, relaxedMinDist, true, mask, out pos1, out pos2, out cell1, out cell2);
         }
         
         // Step 4: Same platform, relaxed distance
         if (!found)
         {
             float relaxedMinDist = (golemWidth + rangedWidth) * 0.5f + 0.2f;
-            found = FindPositions(platforms, golemWidth, rangedWidth, relaxedMinDist, false, mask, out pos1, out pos2, out cell1, out cell2);
+            found = FindPositions(monsterPlatforms, golemWidth, rangedWidth, relaxedMinDist, false, mask, out pos1, out pos2, out cell1, out cell2);
         }
         
         // Step 5: Fallback to defaults
@@ -458,17 +500,17 @@ public class BossSummoner : MonoBehaviour
             cell2 = Vector3Int.zero;
         }
 
-        // Select a random cell from all platforms for the heart
-        List<Vector3Int> allPlatformCells = new List<Vector3Int>();
-        foreach (var plat in platforms)
+        // Select a random cell from all heart platforms for the heart
+        List<Vector3Int> allHeartCells = new List<Vector3Int>();
+        foreach (var plat in heartPlatforms)
         {
-            allPlatformCells.AddRange(plat.cells);
+            allHeartCells.AddRange(plat.cells);
         }
         
         Vector3Int cellHeart = Vector3Int.zero;
-        if (allPlatformCells.Count > 0)
+        if (allHeartCells.Count > 0)
         {
-            cellHeart = allPlatformCells[Random.Range(0, allPlatformCells.Count)];
+            cellHeart = allHeartCells[Random.Range(0, allHeartCells.Count)];
             posHeart = platformTilemap.GetCellCenterWorld(cellHeart) + new Vector3(0f, 1.5f, 0f);
         }
         else
@@ -482,11 +524,11 @@ public class BossSummoner : MonoBehaviour
         SpawnPortal(pos1, golemPrefab, cell1, true); // true = isGolem
         SpawnPortal(pos2, rangedPrefab, cell2, false); // false = isGolem
 
-        // 3. Spawn Health Collectible on random platform
+        // 3. Spawn Health Collectible on random heart platform
         if (healthCollectiblePrefab != null)
         {
             Instantiate(healthCollectiblePrefab, posHeart, Quaternion.identity);
-            Debug.Log("[BossSummoner] Spawned random platform health collectible at: " + posHeart);
+            Debug.Log("[BossSummoner] Spawned heart platform health collectible at: " + posHeart);
         }
 
         // Wait for the boss's animation to complete (approx 2 seconds)
@@ -679,7 +721,7 @@ public class SummonPortalHelper : MonoBehaviour
                 // For RangedEnemyHolder, attach to the child MoonPebbleGolem (which has the Health component!)
                 GameObject targetForTrigger = isGolem ? spawnedObject : spawnedObject.transform.Find("MoonPebbleGolem").gameObject;
                 var deathTrigger = targetForTrigger.AddComponent<EnemyDeathTrigger>();
-                deathTrigger.Setup(collectiblePrefab, 0.60f);
+                deathTrigger.Setup(collectiblePrefab, 0.45f);
             }
         }
 
@@ -696,7 +738,7 @@ public class EnemyDeathTrigger : MonoBehaviour
     private Health health;
     private bool hasSpawned = false;
     private GameObject collectiblePrefab;
-    private float spawnChance = 0.6f;
+    private float spawnChance = 0.45f;
 
     public void Setup(GameObject prefab, float chance)
     {

@@ -303,7 +303,7 @@ MonoBehaviour:
   - {fileID: 1429582164972258563}
   - {fileID: 108958351037118735}
   deathSound: {fileID: 0}
-  hurtSound: {fileID: 0}
+  hurtSound: {fileID: 8300000, guid: 0f11a2e8460670141b6ccad701d3ce99, type: 3}
 --- !u!114 &8396615874545979648
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -66,6 +66,11 @@ public class MenuManager : MonoBehaviour
         // Reset health state tĩnh về mặc định
         Health.ResetSavedHealth();
 
+        // Đảm bảo GameStatsManager tồn tại và reset stats cho ván chơi mới
+        GameStatsManager.EnsureExists();
+        if (GameStatsManager.Instance != null)
+            GameStatsManager.Instance.ResetStats();
+
         // Bắt đầu Level 1
         SceneManager.LoadScene(levelOneSceneName);
         Debug.Log("[SaveSystem] Started New Game!");

@@ -80,7 +80,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 733468515
-  m_SortingLayer: 2
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 4606908045521496030, guid: f726f1c946c885440828f39a6bd3eea8, type: 3}
@@ -106,6 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthCollectible
   healthValue: 1
+  pickupSound: {fileID: 8300000, guid: 6f8f8ad0914ef754288342889a35de8c, type: 3}
 --- !u!61 &78894559416658029
 BoxCollider2D:
   m_ObjectHideFlags: 0

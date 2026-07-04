@@ -243,6 +243,7 @@ public class CameraController : MonoBehaviour
     /// </summary>
     public void MoveToNewRoom(Transform _newRoom)
     {
+        if (_newRoom == null) return;
         currentPosX = _newRoom.position.x;
         currentPosY = _newRoom.position.y + yOffset;
     }

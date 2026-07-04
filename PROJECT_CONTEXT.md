@@ -218,24 +218,34 @@ As specified in `manifest.json` and `ProjectVersion.txt`:
 
 ## 9. Level Roadmap
 
-**Goal**: 3–5 platforming levels → Boss level (Moon Herald) → Credits
+**Goal**: 3 platforming levels → Boss level (Moon Herald) → MainMenu (Credits)
 
 | Level | Scene | Theme | Enemies/Hazards mới |
 |-------|-------|-------|---------------------|
 | 1 | Level 1.unity ✅ | Moon surface | Tutorial mechanics |
 | 2 | Level 2.unity ✅ | Moon craters | RangedEnemy |
-| 3 | Level 3.unity ✅ | Underground caves | MoonGolem |
-| 4 | Level 4.unity ✅ LAYOUT COMPLETE | Deep lunar ruins | All enemies, khó hơn |
-| 5 | Level 5.unity ✅ LAYOUT COMPLETE | Herald's approach | Max difficulty |
-| Boss | BossLevel.unity ❌ MISSING | Moon Herald's lair | Full boss fight |
+| 3 | Level 3.unity ✅ | Underground caves / Arena | Wave spawner (30 enemies), farm hearts, chasing AI |
+| Boss | Boss.unity ✅ | Moon Herald's lair | Full boss fight |
 
-**Level transition**: SceneManager.LoadScene() via `LevelExit` component on `Level/Room2/Door` (or end doorway) in each level.
-- Level 1 → Level 2 ✅
-- Level 2 → Level 3 ✅
-- Level 3 → Level 4 ✅
-- Level 4 → Level 5 ✅
-- Level 5 → MainMenu (placeholder) ✅
+**Level transition**: SceneManager.LoadScene() via `LevelExit` component on exit objects in each level.
+- Level 1 → Level 2 ✅ (via DoorToLvl2 or Level/Room2/Door)
+- Level 2 → Level 3 ✅ (via DoorToLvl3)
+- Level 3 → Boss ✅ (via DoorToLvlBoss spawned portal or Level/Room2/Door)
+- Boss → MainMenu ✅ (via DoorToLvlMainMenu portal spawned on Boss death)
 ## 10. Known Quirks — DO NOT "FIX" THESE
+
+*   **VictoryScene & VictoryCanvas setup**:
+    - Khi người chơi chiến thắng boss và bước vào portal `DoorToLvlMainMenu`, game sẽ tải scene mới `"VictoryScene"`.
+    - `VictoryScene` chứa một Screen Space Overlay Canvas (`VictoryCanvas`) nền đen hiển thị các thông số thống kê.
+    - Script `VictoryCanvasController.cs` được gắn trên Canvas trong scene này, tự động chạy `Start()` khi scene load để gọi `StopTimer()`, lấy dữ liệu từ `GameStatsManager.Instance` (deaths, heart collectibles, play time) và gán lên TMP text.
+    - Khi người chơi bấm nút "Return to Main Menu", script sẽ chuyển tiếp sang scene `"MainMenu"`.
+
+*   **DoorToLvlMainMenu dùng LevelExit trỏ tới VictoryScene**:
+    - Cổng portal sinh ra khi boss chết (từ `BossHealth.PlayDeathAndDestroy()`) sử dụng component `LevelExit.cs` chuẩn của dự án trỏ tới target scene là `"VictoryScene"`.
+    - Không cần dùng script trigger phụ hay pause game thủ công bằng `timeScale = 0` ở màn Boss cũ nữa.
+
+*   **Build Settings Scenes**:
+    - Đã đăng ký `VictoryScene.unity` tại index 5 trong Build Settings (sau Boss.unity). Index hiện tại: 0=MainMenu, 1=Level 1, 2=Level 2, 3=Level 3, 4=Boss, 5=VictoryScene.
 
 *   **Boss prefab**: Fully configured in Unity Editor. TODO comments 
     trong BossSpellObject.cs đã được resolve qua Animation Events 
@@ -425,9 +435,40 @@ As specified in `manifest.json` and `ProjectVersion.txt`:
     3. Trực đỉnh núi Level 2 ở `(-9.4, 26.5)` đã được bố trí GameObject `LevelExit` (thuộc layer `Triggers` (11), BoxCollider2D trigger size 1.5x2.0) dẫn sang `Level 3` khi người chơi chạm vào, giải quyết việc thiếu cổng thoát do redesign trục dọc.
     4. Để hỗ trợ người chơi leo cao mà không bị kích hoạt cơ chế chết độ cao (HighJumpDeath), component `HighJumpDeath` của Player được `LevelModeSetter` cấu hình động giá trị `fixedDeathY = 32f` khi scene khởi chạy (so với mặc định 15f ở Level 1).
 
-*   **Fix bug fireball của ProjTrap vẫn còn hitbox sau khi despawn/biến mất**:
-    Nguyên nhân: Đạn fireball (sử dụng component `EnemyProjectile`) trước đây chỉ được tắt bằng `gameObject.SetActive(false)` khi hết thời gian sống (`lifetime > resetTime`) hoặc va chạm. Khi tái sử dụng từ pool (`ArrowTrap` hoặc `RangedEnemy`), nếu đạn được teleport về vị trí bắn mới trong khi collider của nó vẫn chưa hoàn tất tắt đồng bộ, hoặc trong trường hợp đạn có Animator (như `Pebble`) chơi hoạt ảnh nổ/biến mất nhưng collider vẫn giữ trạng thái bật, dẫn đến gây damage nhầm cho Player.
-    Cách fix: Cập nhật `EnemyProjectile.cs` để khi bắt đầu quá trình tắt/despawn (hàm `Deactivate`), nó tắt ngay lập tức `Collider2D.enabled = false`. Ngoài ra, nếu object có Animator và chứa parameter `explode` (như Pebble), đạn sẽ phát hoạt ảnh nổ và trì hoãn thực tế 0.5 giây trước khi tắt GameObject hoàn toàn, đồng thời quản lý an toàn Coroutine bằng cờ `deactivateCoroutine` để tránh lỗi khi pool kích hoạt lại đạn đang chờ deactive.
+*   **Level 3 Arena & Chasing AI**:
+    Màn Level 3 được thiết kế như một đấu trường sinh tồn (wave survival).
+    - Player hoạt động ở chế độ `BossLevel` damage mode (chỉ mất HP/tim chứ không chết lập tức), và `HighJumpDeath` được đặt giới hạn `fixedDeathY = 32f` để tự do nhảy lên các platform.
+    - Quái vật spawn theo 2 đợt (đợt 1 10 con, đợt 2 20 con) luân phiên từ 4 tọa độ xác định ở rìa camera. Tọa độ spawn cho Ranged Enemy được điều chỉnh bù trừ tỉ lệ scale của parent container `RangedEnemyHolder` (scale x/y = 5) để các con quái con spawn chuẩn xác tại vị trí thiết kế.
+    - Do quái vật có collider trigger (`isTrigger = true` trong prefab gốc), `Level3EnemyAI` mô phỏng trọng lực thủ công (manual gravity) bằng raycast thẳng đứng từ dưới chân (`BoxCollider2D.bounds.min.y`) để phát hiện mặt đất và cho phép quái vật tự động đi sát mép platform rồi rơi xuống mặt đất bên dưới đuổi theo Player.
+    - Đạn đá (pebbles) của Ranged Enemy bỏ qua va chạm với quái khác để tránh conflict hitbox giữa các quái.
+    - Khi quái vật chết: tắt AI (`Level3EnemyAI`), chuyển Rigidbody sang `Kinematic`, triệt tiêu vận tốc và tắt toàn bộ colliders để xác chết không đuổi theo Player hoặc chặn đạn của Player trong 5 giây hoạt ảnh die.
+    - Đợt quái báo cáo trực tiếp cơ thể quái (`MoonPebbleGolem` / `MoonGolem`) khi bị hạ gục. Dọn sạch 30 con quái sẽ sinh cổng dịch chuyển (hoạt ảnh `Spell-NoEffect` quay 90 độ clockwise) dẫn đến cảnh Boss (`Boss.unity` đã được tích hợp vào Build Settings).
+
+*   **Checkpoint & Scene Transitions (Mới cập nhật)**:
+    - Level 1 và Level 2 (màn chơi thường) đã được bổ sung Checkpoint prefab ở điểm xuất phát. Khi bắt đầu màn, `PlayerRespawn.cs` tự động tìm và gán checkpoint này làm điểm spawn.
+    - Khi người chơi chết trong Level 1 hoặc Level 2 nhưng vẫn còn tim (`currentHealth > 0`), hệ thống sẽ **tải lại (reload) scene hiện tại** thay vì chỉ dịch chuyển vị trí. Điều này đảm bảo toàn bộ bẫy (như đá rơi, đá bay, platform sập) và quái vật tự động reset về trạng thái ban đầu.
+    - Để tránh lạm dụng, các bình máu/trái tim đã ăn (`HealthCollectible`) được lưu vào một danh sách tĩnh (`collectedItems` trong `Health.cs`) để không bao giờ xuất hiện lại sau khi reload scene. Danh sách này chỉ bị xóa khi bắt đầu lượt chơi mới (New Game) hoặc nhấn Restart khi Game Over.
+    - Cổng ra của Level 1 (`DoorToLvl2`), Level 2 (`DoorToLvl3`), Level 3 (`DoorToLvlBoss`), và Boss (`DoorToLvlMainMenu` sinh ra khi boss chết) đều được thiết lập chuẩn hóa cơ chế va chạm trigger trên layer `Triggers` (11) để chuyển tiếp cảnh chơi tuần tự trơn tru.
+    - Nếu hết tim (`currentHealth <= 0`) ở bất cứ màn nào, màn hình Game Over hiển thị. Nút "Restart" trên Game Over hoặc Pause Menu giờ đây sẽ tải lại `Level 1` và reset toàn bộ lượng máu/tim về trạng thái ban đầu của run mới (1 tim).
+
+*   **Sửa lỗi nút Start ở Main Menu (Mới cập nhật)**:
+    - Biến `levelOneSceneName` trong component `MenuManager` ở scene `MainMenu.unity` trước đây bị nhập sai thành `"Level1"` (không có dấu cách) trong khi tên scene thực tế là `"Level 1"`. Điều này khiến việc click nút Start không hoạt động. Đã sửa lại thành `"Level 1"` chuẩn xác.
+
+*   **Hiển thị số tim lên UI và Sửa Lỗi Lệch Tọa Độ HUD (Mới cập nhật)**:
+    - Đã thêm đối tượng UI Text con `HeartText` hiển thị định dạng `❤ x [Số tim]` ở **bên trái** thanh máu `Healthbar` (không còn bị chồng đè như trước) trong cả 4 cảnh chơi (`Level 1`, `Level 2`, `Level 3`, `Boss`).
+    - Cấu trúc thanh máu được nới rộng ra `688px` để chứa chữ số tim ở góc trái, đồng thời thanh máu thật (`HealthbarTotal`/`HealthbarCurrent`) được dịch sang phải `130px` bằng việc cài đặt `offsetMin.x = 130` (Stretch).
+    - Cụm `ScreamMeter` được điều chỉnh dịch sang phải tại `X = 150` để gióng thẳng hàng dọc (align) một cách hoàn hảo với vạch bắt đầu của thanh máu thật phía trên.
+    - Script `Healthbar.cs` tự động cập nhật số lượng tim thực tế mỗi khung hình thông qua liên kết này.
+    - **Sửa lỗi HUD biến mất (Anchoring Fix)**: Trước đây, cả `Healthbar` và `ScreamMeter` bị anchor vào trung tâm `(0.5, 0.5)` của Canvas nhưng lại offset một khoảng cực lớn (`Y = 501.88` và `Y = 420.00`). Điều này khiến HUD bị văng ra khỏi màn hình (vượt quá cạnh trên) khi chơi ở bất kỳ độ phân giải nào nhỏ hơn 1080p (như 720p hoặc chế độ Free Aspect nhỏ trong Editor). Đã sửa đổi cấu trúc: anchor trực tiếp `Healthbar` và `ScreamMeter` vào **Góc trên - bên trái (Top-Left, 0, 1)** với padding lần lượt là `(20, -20)` và `(150, -110)`. Các child elements được chuyển sang chế độ Stretch giúp HUD luôn hiển thị đúng vị trí bất kể mọi độ phân giải hay tỷ lệ màn hình nào.
+
+*   **Sửa lỗi Hồi vô tận và Chết Tức Thì trong Level 3 & Boss (Mới cập nhật)**:
+    - **Lỗi iFrames sai Layer**: Trong `Health.cs`, hàm `Physics2D.IgnoreLayerCollision(10, 11, true)` sử dụng sai chỉ số index của Layer: `10` là `Enemy` và `11` là `Triggers`. Việc bỏ qua va chạm giữa `Enemy` và `Triggers` khiến Player (Layer `9`) vẫn nhận sát thương liên tục mỗi khung hình vật lý (physics frame) từ quái vật cận chiến hoặc bẫy khi đang trong trạng thái nhấp nháy bất tử, dẫn đến cạn máu trong tích tắc (nhìn giống như bị chết tức thì). Đã sửa lại thành `IgnoreLayerCollision(9, 10)` và `IgnoreLayerCollision(9, 11)` để Player (9) thực sự bất tử trước kẻ địch và cạm bẫy.
+    - **Lỗi race condition LevelModeSetter**: Hàm cấu hình chế độ sát thương `SetBossLevel(isBossLevel)` của `LevelModeSetter.cs` trước đây chạy trong `Start()`, có khả năng chạy sau khi va chạm vật lý đầu tiên được tính toán ở frame đầu, khiến player bị dính cơ chế màn thường (1-hit death) dù đang ở màn boss. Đã chuyển toàn bộ thiết lập trong `LevelModeSetter.cs` sang `Awake()` để đảm bảo player luôn được chuyển đổi damageMode trước khi bất kỳ vụ va chạm nào xảy ra.
+
+*   **Cơ chế Cửa chuyển phòng 1 chiều (One-Way Door) (Mới cập nhật)**:
+    - Bổ sung biến `oneWay` và trạng thái `isCrossed` vào `Door.cs` để hỗ trợ khóa chuyển cảnh 1 chiều. Khi người chơi đi qua cửa từ `previousRoom` sang `nextRoom`, cửa sẽ tự động khóa lại (`isCrossed = true`). Nếu người chơi cố tình đi lùi lại phòng cũ, camera sẽ không chuyển hướng quay lại phòng 1 nữa (vẫn giữ nguyên góc nhìn phòng 2).
+    - Cửa ngăn giữa Room 1 và Room 2 trong `Level 1.unity` (`/Level/Room1/Door`) đã được thiết lập `oneWay = true`.
+    - Trạng thái `isCrossed` sẽ tự động reset về `false` khi người chơi chết (do cơ chế tải lại scene), đảm bảo khi hồi sinh lại ở checkpoint (nằm tại Room 1), người chơi vẫn có thể đi qua cửa để sang Room 2 bình thường.
 
 
 ## 11. Immediate TODO (làm theo thứ tự này)
@@ -437,7 +478,7 @@ As specified in `manifest.json` and `ProjectVersion.txt`:
 2. ✅ Scream Meter UI — ScreamMeterUI.cs đã fix cả 3 bug: bar hiển thị đúng khi Charging,
    fill theo MicrophoneCharger.ChargeLevel, gradient xanh→đỏ, shake/pulse khi > 80%.
 3. ✅ Mic calibration settings — N/A (Đổi sang cơ chế Space Charging, không dùng mic nữa)
-4. ❌ Tạo Level 5 (Layout complete ✅), BossLevel scenes (Level 4 ✅)
+4. ✅ Liên kết các scene và thiết lập luật chơi hồi sinh/máu hoàn tất (MainMenu, Level 1, 2, 3, Boss).
 5. ✅ Persistent save system — Đã xong. Lưu vị trí checkpoint, scene index, và maxHealth qua PlayerPrefs. MainMenu tự động hiện nút Continue nếu có save file.
 6. ✅ Restart button bug in Pause Menu — Đã sửa đổi UIManager, SoundManager duplicate guard, dừng mic chính xác và reset máu tĩnh.
 7. ✅ Level audit & fixes — LevelExit đã thêm vào Level 1→2→3, Build Settings đã có đủ 4 scene, Door.cs null-guard đã fix.
@@ -456,3 +497,15 @@ As specified in `manifest.json` and `ProjectVersion.txt`:
 20. ✅ Chuyển đổi sang chuyển cảnh camera tức thời (Instant Snap Room Transition) thay vì cuộn/slide mượt trong CameraController.cs.
 21. ✅ Redesign Level 2: Chuyển sang trục leo núi dọc liên tục, camera follow mượt (VerticalFollow), platform effector one-way, bẫy crumbling platform (Topground), và cửa thoát đỉnh núi (Phase 1-5).
 22. ✅ Đổi cơ chế camera VerticalFollow (Level 2) sang đi theo waypoint cố định nội suy theo độ cao Player, thêm Y-deadzone (1.5f), tăng smoothTime (0.8s) và giới hạn maxSpeed (15f) để lọc rung lắc nhảy hụt, hỗ trợ dịch chuyển 2 chiều trơn tru và thêm LevelExit tại đỉnh núi.
+23. ✅ Level 3 Arena & Chasing AI — Thiết lập màn 3 làm đấu trường farm tim (2 đợt: 10 và 20 quái). Player ở damageMode = BossLevel (không chết tức thời), giới hạn độ cao HighJumpDeath được nới lên 32f. Quái vật đuổi theo người chơi, tự tránh va chạm đạn giữa các quái, mô phỏng trọng lực thủ công để rơi khỏi platform và triệt tiêu AI/Collider/Vận tốc khi chết để không chặn đạn hay di chuyển. Cổng dịch chuyển sau khi quét sạch 30 quái được đưa vào Build Settings dẫn thẳng tới màn Boss.
+24. ✅ Tách biệt hitbox cận chiến và cự ly kích hoạt của Boss khi chuyển sang Phase 2 (enraged) bằng cách thêm các trường tùy chỉnh enraged (enragedAttackTriggerRange, enragedAttackOffset, enragedAttackRange) trong WeaponBoss.cs và NBoss.cs.
+25. ✅ Cấu hình hệ thống triệu hồi của Boss trong BossSummoner.cs: phân loại các platform có Y <= 3 làm điểm spawn quái (vòng tròn tím) và các platform có Y >= 4 làm điểm spawn trái tim hồi máu (vòng tròn đỏ). Đồng thời tinh chỉnh hàm CheckOverlapAtPosition dùng OverlapBoxAll để bỏ qua va chạm với Player, Boss (MoonHerald) và các trigger (không phải enemy) giúp tránh lỗi platform dưới cùng bên trái bị khóa spawn do Player/Boss đứng gần.
+26. ✅ Giảm tỷ lệ rơi trái tim (HealthCollectible) từ quái vật triệu hồi bởi Boss từ 60% xuống còn 45% trong BossSummoner.cs.
+27. ✅ Cập nhật hàm Die() trong BossHealth.cs: chơi hoạt ảnh Death (bằng cách đặt tham số isDead = true trên Animator), tắt AI di chuyển (NBoss.isRunning = false), cố định Rigidbody2D (Kinematic) và tắt toàn bộ Collider trước khi chờ 1.0 giây mới hủy Boss. Sửa lỗi hoạt ảnh Death bị đông cứng bằng cách đặt thuộc tính canTransitionToSelf thành false cho AnyState -> Death transition trong Bringer Of Death.controller.
+28. ✅ Đặt ngưỡng chuyển sang trạng thái Enraged (Phase 2) của Boss động bằng 60% của lượng máu tối đa ban đầu (maxHealth * 0.6f) thay vì hardcode 10 máu.
+29. ✅ Nâng cấp thuật toán chọn platform trong BossSummoner.cs: chia vùng chọn làm 2 phần (bên trái X < 0 và bên phải X >= 0), ưu tiên spawn một quái vật ở bên trái (chắc chắn rơi vào platform dưới cùng bên trái) và một quái vật ở bên phải giúp phân phối quái đều khắp võ đài.
+30. ✅ Audio Assignment — Gán 5 file âm thanh (BGM, BossBGM, HealthPickUpSound, HurtSound, PortalSound) vào scene/prefab tương ứng, bổ sung kiểm tra null và logic giữ nhạc phát liên tục (continuous) không ngắt quãng khi chuyển qua Level 1, 2, 3 trong SoundManager.cs.
+31. ✅ Stats Tracking + Victory Canvas — Thêm hệ thống thống kê xuyên suốt game (GameStatsManager.cs) và màn hình kết quả khi boss chết (VictoryCanvas trong Boss.unity).
+
+
+

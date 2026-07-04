@@ -91,6 +91,13 @@ public class RangedEnemy : MonoBehaviour
         if (hit == null) return false;
         return Mathf.Abs(hit.transform.position.y - transform.position.y) <= verticalDetectionRange;
     }
+    public float Range => range;
+
+    public bool IsPlayerInSight()
+    {
+        return PlayerInSight();
+    }
+
 #if UNITY_EDITOR
     private void OnDrawGizmos()
     {

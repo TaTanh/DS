@@ -13,23 +13,52 @@ public class SoundManager : MonoBehaviour
         {
             instance = this;
             DontDestroyOnLoad(gameObject);
+            
+            soundSource = GetComponent<AudioSource>();
+            musicSource = transform.GetChild(0).GetComponent<AudioSource>();
+
+            //Assign initial volumes
+            ChangeMusicVolume(0);
+            ChangeSoundVolume(0);
+
+            // Start music from this scene's clip (singleton first load)
+            if (musicSource != null && musicSource.clip != null)
+            {
+                musicSource.loop = true;
+                musicSource.Play();
+            }
         }
-        //Destroy duplicate gameobjects
+        //Destroy duplicate gameobjects — pass scene BGM to singleton before destroying
         else if (instance != this)
         {
+            AudioSource newMusicSource = transform.GetChild(0).GetComponent<AudioSource>();
+            if (newMusicSource != null && newMusicSource.clip != null)
+            {
+                // Only switch/restart if the clip is different
+                instance.PlayMusic(newMusicSource.clip);
+            }
             Destroy(gameObject);
             return;
         }
+    }
+    public void PlayMusic(AudioClip _clip, bool loop = true)
+    {
+        if (musicSource == null) return;
+        if (musicSource.clip == _clip && musicSource.isPlaying) return;
 
-        soundSource = GetComponent<AudioSource>();
-        musicSource = transform.GetChild(0).GetComponent<AudioSource>();
-
-        //Assign initial volumes
-        ChangeMusicVolume(0);
-        ChangeSoundVolume(0);
+        musicSource.clip = _clip;
+        musicSource.loop = loop;
+        musicSource.Play();
+    }
+    public void StopMusic()
+    {
+        if (musicSource == null) return;
+        musicSource.Stop();
+        musicSource.clip = null;
     }
     public void PlaySound(AudioClip _sound)
     {
+        if (_sound == null) return;
         soundSource.PlayOneShot(_sound);
     }
 

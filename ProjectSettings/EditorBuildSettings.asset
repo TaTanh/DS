@@ -18,11 +18,11 @@ EditorBuildSettings:
     path: Assets/Levels/Level 3.unity
     guid: 79543805dc7f00e4f9c5938bbb574403
   - enabled: 1
-    path: Assets/Levels/Level 4.unity
-    guid: e3f2fa83e81188e4c90f07813b978c0d
+    path: Assets/Levels/Boss.unity
+    guid: 78bee4e079a1b0e49b5b9224749708d1
   - enabled: 1
-    path: Assets/Levels/Level 5.unity
-    guid: b7adee833cc011c4d82097dec51c8ba9
+    path: Assets/Levels/VictoryScene.unity
+    guid: c028db5c52e79bc4caa47f2eabd65b3e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

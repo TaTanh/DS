@@ -24,6 +24,23 @@ public class Health : MonoBehaviour
     private static float savedCurrentHealth;
     private static float savedMaxHealth;
 
+    private static System.Collections.Generic.HashSet<string> collectedItems = new System.Collections.Generic.HashSet<string>();
+
+    public static void MarkCollectibleCollected(string id)
+    {
+        collectedItems.Add(id);
+    }
+
+    public static bool IsCollectibleCollected(string id)
+    {
+        return collectedItems.Contains(id);
+    }
+
+    public static void ResetCollectedItems()
+    {
+        collectedItems.Clear();
+    }
+
     private Animator anim;
     private bool dead;
 
@@ -53,11 +70,18 @@ public class Health : MonoBehaviour
         maxHealth = startingMaxHealth;
         currentHealth = initialHealth;
 
-        // [SaveSystem] Nếu đang load game từ save file
-        if (PlayerPrefs.GetInt("ShouldLoadSave", 0) == 1)
+        // Ưu tiên giữ máu giữa các scene/reload trong phiên chơi
+        if (keepHealthBetweenScenes && hasSavedHealth)
+        {
+            maxHealth = savedMaxHealth;
+            currentHealth = Mathf.Clamp(savedCurrentHealth, 0, maxHealth);
+            Debug.Log("[Health] Keep health between scenes/respawn: currentHealth=" + currentHealth + ", maxHealth=" + maxHealth);
+        }
+        // Load game mới/continue từ file save ngoài main menu
+        else if (PlayerPrefs.GetInt("ShouldLoadSave", 0) == 1)
         {
             maxHealth = PlayerPrefs.GetFloat("SavedMaxHealth", startingMaxHealth);
-            currentHealth = maxHealth; // Load đầy máu
+            currentHealth = maxHealth; // Load đầy máu từ save
             
             savedMaxHealth = maxHealth;
             savedCurrentHealth = currentHealth;
@@ -71,11 +95,6 @@ public class Health : MonoBehaviour
                 savedCurrentHealth = currentHealth;
                 savedMaxHealth = maxHealth;
                 hasSavedHealth = true;
-            }
-            else
-            {
-                maxHealth = savedMaxHealth;
-                currentHealth = Mathf.Clamp(savedCurrentHealth, 0, maxHealth);
             }
         }
 
@@ -162,6 +181,12 @@ public class Health : MonoBehaviour
     {
         if (dead) return;
 
+        // Register player death for stats tracking (only counts Player deaths, not enemies)
+        if (gameObject.CompareTag("Player") && GameStatsManager.Instance != null)
+        {
+            GameStatsManager.Instance.RegisterDeath();
+        }
+
         foreach (Behaviour component in components)
         {
             if (component != null)
@@ -196,7 +221,8 @@ public class Health : MonoBehaviour
         if (dashIFrameCoroutine != null)
         {
             StopCoroutine(dashIFrameCoroutine);
-            Physics2D.IgnoreLayerCollision(10, 11, false);
+            Physics2D.IgnoreLayerCollision(9, 10, false);
+            Physics2D.IgnoreLayerCollision(9, 11, false);
             invulnerable = false;
         }
 
@@ -206,11 +232,13 @@ public class Health : MonoBehaviour
     private IEnumerator DashInvulnerability()
     {
         invulnerable = true;
-        Physics2D.IgnoreLayerCollision(10, 11, true);
+        Physics2D.IgnoreLayerCollision(9, 10, true);
+        Physics2D.IgnoreLayerCollision(9, 11, true);
 
         yield return new WaitForSeconds(dashIFramesDuration);
 
-        Physics2D.IgnoreLayerCollision(10, 11, false);
+        Physics2D.IgnoreLayerCollision(9, 10, false);
+        Physics2D.IgnoreLayerCollision(9, 11, false);
         invulnerable = false;
         dashIFrameCoroutine = null;
     }
@@ -220,7 +248,8 @@ public class Health : MonoBehaviour
     private IEnumerator Invunerability()
     {
         invulnerable = true;
-        Physics2D.IgnoreLayerCollision(10, 11, true);
+        Physics2D.IgnoreLayerCollision(9, 10, true);
+        Physics2D.IgnoreLayerCollision(9, 11, true);
 
         if (numberOfFlashes <= 0 || iFramesDuration <= 0f)
         {
@@ -245,7 +274,8 @@ public class Health : MonoBehaviour
         if (spriteRend != null)
             spriteRend.color = Color.white;
 
-        Physics2D.IgnoreLayerCollision(10, 11, false);
+        Physics2D.IgnoreLayerCollision(9, 10, false);
+        Physics2D.IgnoreLayerCollision(9, 11, false);
         invulnerable = false;
     }
 
@@ -295,5 +325,6 @@ public class Health : MonoBehaviour
         hasSavedHealth = false;
         savedCurrentHealth = 0;
         savedMaxHealth = 0;
+        ResetCollectedItems();
     }
 }

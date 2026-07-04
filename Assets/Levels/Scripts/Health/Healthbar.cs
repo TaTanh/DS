@@ -10,6 +10,7 @@ public class Healthbar : MonoBehaviour
     [SerializeField] private Health playerHealth;
     [SerializeField] private Image totalhealthBar;
     [SerializeField] private Image currenthealthBar;
+    [SerializeField] private UnityEngine.UI.Text heartText;
 
     private void Start()
     {
@@ -36,5 +37,10 @@ public class Healthbar : MonoBehaviour
             
         if (currenthealthBar != null)
             currenthealthBar.fillAmount = playerHealth.currentHealth / 10f;
+
+        if (heartText != null)
+        {
+            heartText.text = "❤ x " + Mathf.CeilToInt(playerHealth.currentHealth);
+        }
     }
 }

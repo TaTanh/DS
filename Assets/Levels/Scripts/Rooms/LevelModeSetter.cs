@@ -6,7 +6,7 @@ public class LevelModeSetter : MonoBehaviour
     [SerializeField] private CameraController.CameraMode cameraMode = CameraController.CameraMode.RoomBased;
     [SerializeField] private float fixedDeathY = 15f;
 
-    private void Start()
+    private void Awake()
     {
         Health playerHealth = FindFirstObjectByType<Health>();
 

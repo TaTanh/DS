@@ -45,6 +45,10 @@ public class EnemyProjectile : EnemyDamage
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.CompareTag("Enemy") || collision.gameObject.layer == LayerMask.NameToLayer("Enemy") || collision.gameObject.name.Contains("MoonPebbleGolem") || collision.gameObject.name.Contains("Golem"))
+        {
+            return; // Ignore enemy collisions completely
+        }
         base.OnTriggerEnter2D(collision); //Execute logic from parent script first
         Deactivate(); //When this hits any object deactivate arrow
     }

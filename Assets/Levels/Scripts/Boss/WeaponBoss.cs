@@ -12,9 +12,16 @@ public class WeaponBoss : MonoBehaviour
 
     [Header("Attack 1 Hitbox & Range")]
     public float attackTriggerRange = 3f;
+    public Vector3 attackTriggerOffset;
     public Vector3 attackOffset;
     public float attackRange = 1f;
     public LayerMask attackMask;
+
+    [Header("Attack 1 Enraged Hitbox & Range")]
+    public float enragedAttackTriggerRange = 4f;
+    public Vector3 enragedAttackTriggerOffset;
+    public Vector3 enragedAttackOffset;
+    public float enragedAttackRange = 1.5f;
 
     [Header("Spell Attack Settings")]
     public int spellDamage = 1;
@@ -66,22 +73,25 @@ public class WeaponBoss : MonoBehaviour
     public void Attack()
     {
         if (attackSound != null) SoundManager.instance.PlaySound(attackSound);
-        DealMeleeDamage(attackDamage);
+        DealMeleeDamage(attackDamage, false);
     }
 
     public void EnragedAttack()
     {
         if (attackSound != null) SoundManager.instance.PlaySound(attackSound);
-        DealMeleeDamage(enragedAttackDamage);
+        DealMeleeDamage(enragedAttackDamage, true);
     }
 
-    private void DealMeleeDamage(int damage)
+    private void DealMeleeDamage(int damage, bool isEnraged)
     {
-        Vector3 pos = transform.position;
-        pos += transform.right * attackOffset.x;
-        pos += transform.up * attackOffset.y;
+        Vector3 offset = isEnraged ? enragedAttackOffset : attackOffset;
+        float range = isEnraged ? enragedAttackRange : attackRange;
 
-        Collider2D colInfo = Physics2D.OverlapCircle(pos, attackRange, attackMask);
+        Vector3 pos = transform.position;
+        pos += transform.right * offset.x;
+        pos += transform.up * offset.y;
+
+        Collider2D colInfo = Physics2D.OverlapCircle(pos, range, attackMask);
 
         if (colInfo != null)
         {
@@ -185,8 +195,26 @@ public class WeaponBoss : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(pos, attackRange);
 
+        // Draw Enraged Hitbox
+        Vector3 enragedPos = transform.position;
+        enragedPos += transform.right * enragedAttackOffset.x;
+        enragedPos += transform.up * enragedAttackOffset.y;
+        Gizmos.color = new Color(1f, 0.5f, 0f); // Orange
+        Gizmos.DrawWireSphere(enragedPos, enragedAttackRange);
+
+        // Draw normal attack trigger center & range
+        Vector3 triggerPos = transform.position;
+        triggerPos += transform.right * attackTriggerOffset.x;
+        triggerPos += transform.up * attackTriggerOffset.y;
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, attackTriggerRange);
+        Gizmos.DrawWireSphere(triggerPos, attackTriggerRange);
+
+        // Draw Enraged Trigger center & range
+        Vector3 enragedTriggerPos = transform.position;
+        enragedTriggerPos += transform.right * enragedAttackTriggerOffset.x;
+        enragedTriggerPos += transform.up * enragedAttackTriggerOffset.y;
+        Gizmos.color = new Color(0.75f, 0.75f, 0f); // Dark Yellow
+        Gizmos.DrawWireSphere(enragedTriggerPos, enragedAttackTriggerRange);
 
         Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(transform.position, spellMaxRange);

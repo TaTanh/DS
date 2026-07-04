@@ -20,6 +20,10 @@ public class Door : MonoBehaviour
     [SerializeField] private Transform nextRoom;
     [SerializeField] private CameraController cam;
 
+    [Header("One Way Transition")]
+    [SerializeField] private bool oneWay = false;
+    private bool isCrossed = false;
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (!collision.CompareTag("Player")) return;
@@ -31,38 +35,56 @@ public class Door : MonoBehaviour
             case DoorDirection.Right:
                 // Player crosses door moving rightward → go to nextRoom
                 if (collision.transform.position.x < transform.position.x)
+                {
                     cam.MoveToNewRoom(nextRoom);
+                    isCrossed = true;
+                }
                 else
-                    cam.MoveToNewRoom(previousRoom);
+                {
+                    if (!oneWay || !isCrossed)
+                        cam.MoveToNewRoom(previousRoom);
+                }
                 break;
 
             case DoorDirection.Left:
                 // Player crosses door moving leftward → go to nextRoom
                 if (collision.transform.position.x > transform.position.x)
+                {
                     cam.MoveToNewRoom(nextRoom);
+                    isCrossed = true;
+                }
                 else
-                    cam.MoveToNewRoom(previousRoom);
+                {
+                    if (!oneWay || !isCrossed)
+                        cam.MoveToNewRoom(previousRoom);
+                }
                 break;
 
             // ── Vertical (new — supports Jump King climbing & falling) ─────────
             case DoorDirection.Up:
-                // Door at the TOP of a room.
-                // Player position BELOW the door  → they just jumped UP  → nextRoom (room above)
-                // Player position ABOVE the door  → they fell back down  → previousRoom (room below)
                 if (collision.transform.position.y < transform.position.y)
+                {
                     cam.MoveToNewRoom(nextRoom);
+                    isCrossed = true;
+                }
                 else
-                    cam.MoveToNewRoom(previousRoom);
+                {
+                    if (!oneWay || !isCrossed)
+                        cam.MoveToNewRoom(previousRoom);
+                }
                 break;
 
             case DoorDirection.Down:
-                // Door at the BOTTOM of a room.
-                // Player position ABOVE the door  → they are falling DOWN → nextRoom (room below)
-                // Player position BELOW the door  → they jumped back up   → previousRoom (room above)
                 if (collision.transform.position.y > transform.position.y)
+                {
                     cam.MoveToNewRoom(nextRoom);
+                    isCrossed = true;
+                }
                 else
-                    cam.MoveToNewRoom(previousRoom);
+                {
+                    if (!oneWay || !isCrossed)
+                        cam.MoveToNewRoom(previousRoom);
+                }
                 break;
         }
     }
